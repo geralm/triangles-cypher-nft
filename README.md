@@ -32,4 +32,4 @@ To deploy the contract on a local or public network:
 
 1. **Install dependencies**
    ```bash
-   npm install
+   pnpm install --frozen-lockfile

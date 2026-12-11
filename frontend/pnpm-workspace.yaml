@@ -1,0 +1,15 @@
+# pnpm settings for this project (no workspace packages, settings only).
+# Supply-chain protection:
+minimumReleaseAge: 10080      # only install versions published at least 7 days ago
+trustPolicy: no-downgrade     # fail if a package's publishing trust level drops
+blockExoticSubdeps: true      # transitive deps may not come from git/tarball URLs
+strictDepBuilds: true         # fail on dependency build scripts nobody has reviewed
+# Dependency build scripts allowed to run (everything else is blocked):
+allowBuilds:
+  '@tailwindcss/oxide': false   # prebuilt binary ships via optional deps
+  sharp: false                 # prebuilt @img/sharp-* binaries are used
+  unrs-resolver: false         # prebuilt napi binary is used
+# Security overrides for versions pinned inside dependencies (same major version):
+overrides:
+  'next>postcss': ^8.5.18      # next pins postcss 8.4.31 (CVE fixes in 8.5.12 / 8.5.18)
+  'ethers>ws': ^8.23.0         # ethers pins ws 8.21.0 (DoS fix in 8.23.0)

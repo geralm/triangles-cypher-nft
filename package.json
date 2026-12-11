@@ -21,14 +21,15 @@
   },
   "homepage": "https://github.com/geralm/triangles-cypher-nft#readme",
   "dependencies": {
-    "@openzeppelin/contracts": "^5.4.0",
-    "dotenv": "^17.2.0",
-    "ethers": "^6.15.0",
-    "pinata": "^2.4.9"
+    "@openzeppelin/contracts": "5.4.0",
+    "dotenv": "^17.4.2",
+    "ethers": "^6.17.0",
+    "pinata": "^2.7.0"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
-    "hardhat": "^2.26.1",
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.30.0",
     "hardhat-gas-reporter": "^2.3.0"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

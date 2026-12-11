@@ -1,0 +1,16 @@
+# pnpm settings for this project (no workspace packages, settings only).
+# Supply-chain protection:
+minimumReleaseAge: 10080      # only install versions published at least 7 days ago
+trustPolicy: no-downgrade     # fail if a package's publishing trust level drops
+blockExoticSubdeps: true      # transitive deps may not come from git/tarball URLs
+strictDepBuilds: true         # fail on dependency build scripts nobody has reviewed
+# Dependency build scripts allowed to run (everything else is blocked):
+allowBuilds:
+  keccak: false                # prebuilt binary or pure-JS fallback is used
+  secp256k1: false             # prebuilt binary or pure-JS fallback is used
+# Security overrides for dependencies pinned deep in the dev tooling:
+overrides:
+  ws@8: ^8.23.0                        # DoS fixes (ethers and isows pin 8.21.0)
+  lodash: ^4.18.1                      # code-injection fix, same major
+  'mocha>serialize-javascript': ^7.0.3 # RCE fix in the test runner's serializer
+  'solc>tmp': ^0.2.6                   # path-traversal fix in solc-js temp files

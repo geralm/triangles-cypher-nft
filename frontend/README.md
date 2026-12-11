@@ -4,15 +4,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 First, run the development server:
 
+This project uses [pnpm](https://pnpm.io) (version pinned in `package.json`):
+
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
+
+Supply-chain settings (minimum release age, blocked install scripts) live in `pnpm-workspace.yaml`.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
